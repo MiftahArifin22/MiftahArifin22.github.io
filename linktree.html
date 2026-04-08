@@ -15,6 +15,40 @@
 
   <!-- Font Link Sans Product berdasarkan inspect dari Lintree IE Fair -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- /*ini belajar javascript*/ -->
+  <script>
+      function showme(){
+      // alert("Halo selamat siang");
+      Swal.fire({
+        title: 'Goodjob',
+        text: 'you clicked on the button',
+        icon: 'success',
+        confirmButtonText: 'Cool'
+      });
+    }
+    function changeName(newText) {
+      const element = document.getElementById("intro");
+      if (element) {
+        element.innerText = newText;
+      }
+    }
+    function changeStyle() {
+      const element = document.getElementById("tombol");
+      element.style.color = "red";
+      element.style.background = "yellow";
+    }
+    function sweetAlert() {
+      Swal.fire({
+        title: 'Hello!',
+        text: 'This is a SweetAlert example.',
+        icon: 'success',
+        confirmButtonText: 'Cool'
+      });
+    }
+  </script>
+
 
   <style>
     /* GLOBAL STYLE: mengatur background, font, dan warna dasar */
@@ -147,11 +181,27 @@
       text-align: center;
       padding-left:18px
     }
+    .showme-button {
+      border: none;
+      background: #1f6f3d;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-right: 8px;
+    }
+    .showme-button:hover {
+      opacity: 0.9;
+    }
     .card-menu{
       font-size:18px;
       flex-shrink:0;
       width: 18px;
       text-align: center;
+      cursor: pointer;
     }
     /* RESPONSIVE (MOBILE):
        Penyesuaian layout saat layar <768px */
@@ -220,8 +270,8 @@
     <img src="assets/img/Logo IE Fair.png">
   </div>
   <!-- TITLE & SUBTITLE -->
-  <div class="title">IE Fair ITS</div>
-  <div class="subtitle">INDUSTRIAL ENGINEERING FAIR HMTI ITS!</div>
+  <h1 id="intro" onclick="changeName('SISTEM INFORMASI ITS')" class="title">IE Fair ITS</h1>
+  <div id="tombol" onclick="changeStyle()" class="subtitle">INDUSTRIAL ENGINEERING FAIR HMTI ITS!</div>
 
   <!-- SOCIAL MEDIA SECTION -->
   <div class="social-wrapper">
@@ -235,8 +285,12 @@
   <!-- LINK BUTTONS: navigasi utama ke berbagai halaman -->
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSci1feOYwfxB_WLmiywHtMniMcwTyTmlj06mCl78bM6s73c8w/closedform" class="link-card">
   <span class="card-label">Merchandise 🛍️</span> 
-  <span class="card-menu">⋮</span> 
+  <span class="card-menu">⋮</span>
 </a>
+<button class="btn btn-primary" onclick="showme()">Show me</button>
+<button class="btn btn-primary" onclick="changeName('SISTEM INFORMASI ITS')">Change name</button>
+<button class="btn btn-primary" onclick="changeStyle()">Change Style</button>
+
   <a href="https://iegames.id/" class="link-card">
   <span class="card-label">REGISTRATION IE GAMES ‼️</span> 
   <span class="card-menu">⋮</span>
